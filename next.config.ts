@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "fpsyluoznepvtqpwynvy.supabase.co"
+        hostname: 'vogqeu9h844mgscu.public.blob.vercel-storage.com',
       }
     ]
   },
