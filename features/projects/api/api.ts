@@ -56,7 +56,9 @@ export async function deleteProject(id: number) {
         headers: { "Content-Type": "application/json" },
     });
 
-    if (!res.ok) throw new Error("Error updating project");
-
-    return res.json();
+    const responseData: ApiResponse<IProject> = await res.json();
+    if (!res.ok || !responseData.success || !responseData.data) {
+        throw new Error(responseData.error || "Error al eliminar proyecto");
+    }
+    return responseData.data;
 }

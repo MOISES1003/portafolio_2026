@@ -1,18 +1,18 @@
-import { useState } from "react";
-import { LoginData } from "../../login/login.types";
-import { loginSchema } from "../../login/schemas";
-import { loginUseCase } from "@/features/auth";
-import { useRouter } from "next/navigation";
-import { useAuthStore } from "@/store/useAuthStore";
-import { IUser } from "../auth.type";
+"use client";
 
-interface useLoginResponse {
+import { useState } from "react";
+import { toast } from "sonner";
+import { LoginData, SetupAdminData, loginSchema, setupAdminSchema } from "../../login";
+import { useAuthStore } from "@/store/useAuthStore";
+import { loginApi, setupAdminApi } from "../api";
+
+interface UseLoginResponse {
     login: (data: LoginData) => Promise<void>;
+    setupAdmin: (data: SetupAdminData) => Promise<void>;
     loading: boolean;
 }
 
-export const useLogin = (): useLoginResponse => {
-    const router = useRouter();
+export const useLogin = (): UseLoginResponse => {
     const setUser = useAuthStore((state) => state.setUser);
     const [loading, setLoading] = useState(false);
 
@@ -21,27 +21,36 @@ export const useLogin = (): useLoginResponse => {
             loginSchema.parse(data);
             setLoading(true);
 
-            const result = await loginUseCase(data);
-
-            const userData: IUser = {
-                id: result.user.id,
-                email: result.user.email || "", // si es undefined, ponemos ""
-                role: result.user.role || "",
-            };
-
-            setUser(userData, result.session.access_token || "");
-            
-            router.push("/admin/");
-
+            const user = await loginApi(data);
+            setUser(user);
+            toast.success(`Bienvenido, ${user.name}`);
+            window.location.replace("/admin");
         } catch (err) {
-
+            const msg = err instanceof Error ? err.message : "Error al iniciar sesión";
+            toast.error(msg);
             throw err;
-
         } finally {
             setLoading(false);
         }
     };
 
-    return { login, loading };
+    const setupAdmin = async (data: SetupAdminData) => {
+        try {
+            setupAdminSchema.parse(data);
+            setLoading(true);
 
-}
+            const user = await setupAdminApi(data);
+            setUser(user);
+            toast.success("Administrador inicial creado");
+            window.location.replace("/admin");
+        } catch (err) {
+            const msg = err instanceof Error ? err.message : "Error al registrar administrador";
+            toast.error(msg);
+            throw err;
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return { login, setupAdmin, loading };
+};

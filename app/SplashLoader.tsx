@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { SiNextdotjs, SiSupabase, SiPrisma } from "react-icons/si";
+import { SiNextdotjs, SiPostgresql, SiPrisma } from "react-icons/si";
 import { useEffect, useState } from "react";
 
 interface SplashLoaderProps {
@@ -12,7 +12,7 @@ interface SplashLoaderProps {
 
 const TECH_STACK = [
     { icon: SiNextdotjs, label: "Next.js", color: "text-white" },
-    { icon: SiSupabase, label: "Supabase", color: "text-emerald-400" },
+    { icon: SiPostgresql, label: "Neon DB", color: "text-emerald-400" },
     { icon: SiPrisma, label: "Prisma", color: "text-indigo-400" },
 ];
 

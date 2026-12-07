@@ -1,22 +1,26 @@
 import { createProjectTechnology } from "@/features/projectTechnology";
+import { requireAdminApiSession } from "@/lib/auth/requireSession";
 import { errorResponse, successResponse } from "@/utils";
 import { normalizeError } from "@/utils/erros";
 import { NextRequest } from "next/server";
 
 export async function POST(req: NextRequest) {
     try {
-        const body = await req.json();
+        const { error } = await requireAdminApiSession();
+        if (error) return error;
 
+        const body = await req.json();
         const { projectId, technologies } = body;
 
         // Validación básica
-        if (!projectId || !technologies?.length) {
+        if (!projectId || !Array.isArray(technologies) || !technologies.length) {
             return errorResponse({
+                status: 400,
                 error: "projectId y technologies son obligatorios",
             });
         }
 
-        await createProjectTechnology(projectId, technologies);
+        await createProjectTechnology(Number(projectId), technologies.map(Number));
 
         return successResponse({
             data: null,

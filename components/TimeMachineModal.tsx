@@ -9,7 +9,7 @@ const eras = [
         tag: "Era Actual",
         title: "La Era Actual",
         period: "2026 — Presente",
-        tech: ["Next.js", "TypeScript", "Tailwind", "Supabase","Prisma"],
+        tech: ["Next.js", "TypeScript", "Tailwind", "Neon", "Prisma"],
         url: null,
         isCurrent: true,
     },

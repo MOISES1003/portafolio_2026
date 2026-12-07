@@ -1,24 +1,24 @@
+"use client";
 
+import { useAuthStore } from "@/store/useAuthStore";
+import { logoutApi } from "../api";
 
-interface useLoginResponse {
+interface UseLogoutResponse {
     logoutSession: () => Promise<void>;
 }
 
-export const useLogout = (): useLoginResponse => {
+export const useLogout = (): UseLogoutResponse => {
+    const logoutStore = useAuthStore((state) => state.logout);
 
     const logoutSession = async () => {
         try {
-
-            await fetch("/api/logout", { method: "POST" });
+            await logoutApi();
+            logoutStore();
             window.location.href = "/login";
-
         } catch (err) {
-
             throw err;
-
         }
     };
 
     return { logoutSession };
-
-}
+};

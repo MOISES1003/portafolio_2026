@@ -1,5 +1,5 @@
+import z from "zod";
+import { loginSchema, setupAdminSchema } from "./schemas";
 
-export interface LoginData {
-    email: string
-    password: string
-}
+export type LoginData = z.infer<typeof loginSchema>;
+export type SetupAdminData = z.infer<typeof setupAdminSchema>;

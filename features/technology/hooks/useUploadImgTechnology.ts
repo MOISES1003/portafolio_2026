@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { ITechnology, UpdateTechnologyPayload } from "../technology.type";
 import { alertMessages } from "@/utils/alertMessages";
 import { updateTechnology } from "../api";
@@ -19,6 +19,7 @@ interface IUpdatedTechnologyProps {
 export const useUploadImgTechnology = ({ setOpenModal }: IUpdatedTechnologyProps): IUpdatedTechnologyResult => {
     const client = useQueryClient();
     const { msAll, msTechnology } = alertMessages;
+    const [isUploading, setIsUploading] = useState(false);
 
     const {
         mutate,
@@ -49,7 +50,17 @@ export const useUploadImgTechnology = ({ setOpenModal }: IUpdatedTechnologyProps
 
         if (!isConfirmed) return;
 
-        const logoUrl = await uploadImage(file);
+        let logoUrl: string;
+        try {
+            setIsUploading(true);
+            logoUrl = await uploadImage(file);
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : msTechnology.errorUpdated);
+            return;
+        } finally {
+            setIsUploading(false);
+        }
+
         const payload = {
             ...updatedTechnology,
             data: {
@@ -62,7 +73,7 @@ export const useUploadImgTechnology = ({ setOpenModal }: IUpdatedTechnologyProps
 
     return {
         handleUploadImgTechnology,
-        isLoadingUpload: isLoading,
+        isLoadingUpload: isUploading || isLoading,
         error,
     };
 

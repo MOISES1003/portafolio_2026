@@ -12,8 +12,7 @@
   "dependencies": {
     "@prisma/adapter-pg": "^7.3.0",
     "@prisma/client": "^6.19.2",
-    "@supabase/ssr": "^0.8.0",
-    "@supabase/supabase-js": "^2.95.0",
+    "@vercel/blob": "^2.9.0",
     "ag-grid-community": "^35.0.1",
     "ag-grid-react": "^35.0.1",
     "dotenv": "^17.2.3",

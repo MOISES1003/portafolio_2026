@@ -4,7 +4,7 @@ import { createJSONStorage, persist } from "zustand/middleware";
 
 interface AuthState {
     user: IUser | null;
-    setUser: (user: IUser, token: string) => void;
+    setUser: (user: IUser) => void;
     logout: () => void;
 }
 

@@ -53,5 +53,16 @@ export const alertMessages = {
         loadingDelete: "Eliminando tecnología...",
         successDelete: "Tecnología Eliminada correctamente.",
         errorDelete: "Error al eliminar la tecnología."
+    },
+    msUsers: {
+        insert: "¿Estas seguro de crear el usuario?",
+        success: "Usuario creado correctamente.",
+        error: "Error al crear el usuario.",
+        updated: "¿Estas seguro de actualizar el usuario?",
+        successUpdated: "Usuario actualizado correctamente.",
+        errorUpdated: "Error al actualizar el usuario.",
+        delete: "¿Estas seguro de eliminar el usuario?",
+        successDelete: "Usuario eliminado correctamente.",
+        errorDelete: "Error al eliminar el usuario."
     }
 }

@@ -64,11 +64,27 @@ export class ProjectRepository {
 
     async deleteProject(id: number) {
         try {
-            return await prisma.project.delete({
-                where: { id },
+            return await prisma.$transaction(async (tx) => {
+                const project = await tx.project.findUnique({
+                    where: { id },
+                });
+                if (!project) {
+                    throw new Error("Proyecto no encontrado");
+                }
+
+                await tx.projectTechnology.deleteMany({
+                    where: { projectId: id },
+                });
+
+                return tx.project.delete({
+                    where: { id },
+                });
             });
         } catch (error) {
-            throw normalizeError(error, "Proyecto no encontrado o error al eliminar");
+            if (error instanceof Error && error.message === "Proyecto no encontrado") {
+                throw error;
+            }
+            throw normalizeError(error, "Error al eliminar el proyecto");
         }
     }
 }

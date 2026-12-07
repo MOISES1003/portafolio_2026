@@ -1,11 +1,11 @@
 import { useMutation, useQueryClient } from "react-query";
 import { showConfirm } from "@/utils/alerts";
 import { alertMessages } from "@/utils/alertMessages";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { ICompanies, UpdateCompanyPayload } from "../companies.type";
 import { updateCompany } from "../api/api";
 import { toast } from "sonner";
-import { uploadImage } from "@/features/storage/services/storage.service";
+import { uploadImage } from "@/features/storage";
 
 interface IInsertProjectResult {
     handleUploadImgCompanies: (updatedCompany: UpdateCompanyPayload, file: File) => void;
@@ -19,6 +19,7 @@ interface IInsertProjectResultProps {
 export const useUploadImgCompanies = ({ setOpenModal }: IInsertProjectResultProps): IInsertProjectResult => {
     const client = useQueryClient();
     const { msAll, msCompanies } = alertMessages;
+    const [isUploading, setIsUploading] = useState(false);
 
     const {
         mutate,
@@ -51,7 +52,17 @@ export const useUploadImgCompanies = ({ setOpenModal }: IInsertProjectResultProp
 
         if (!isConfirmed) return;
 
-        const imgUrl = await uploadImage(file);
+        let imgUrl: string;
+        try {
+            setIsUploading(true);
+            imgUrl = await uploadImage(file);
+        } catch (err) {
+            toast.error(err instanceof Error ? err.message : msCompanies.errorUpdated);
+            return;
+        } finally {
+            setIsUploading(false);
+        }
+
         const payload = {
             ...updatedCompany,
             data: {
@@ -64,7 +75,7 @@ export const useUploadImgCompanies = ({ setOpenModal }: IInsertProjectResultProp
 
     return {
         handleUploadImgCompanies,
-        isLoadingUpload: isLoading,
+        isLoadingUpload: isUploading || isLoading,
         error,
     };
 };

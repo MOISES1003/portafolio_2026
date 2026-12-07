@@ -46,8 +46,32 @@ model Technology {
 model ProjectTechnology {
   projectId    Int
   technologyId Int
-  project      Project    @relation("ProjectToProjectTechnology", fields: [projectId], references: [id])
-  technology   Technology @relation("TechnologyToProjectTechnology", fields: [technologyId], references: [id])
+  project      Project    @relation("ProjectToProjectTechnology", fields: [projectId], references: [id], onDelete: Cascade)
+  technology   Technology @relation("TechnologyToProjectTechnology", fields: [technologyId], references: [id], onDelete: Cascade)
 
   @@id([projectId, technologyId])
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model PageView {
+  id        Int      @id @default(autoincrement())
+  path      String
+  visitorId String
+  referrer  String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([path, createdAt])
+  @@index([visitorId, createdAt])
 }

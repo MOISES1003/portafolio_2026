@@ -1,5 +1,6 @@
 "use client";
 
+import "@/lib/agGrid";
 import { AgGridReact } from "ag-grid-react";
 import type { ColDef } from "ag-grid-community";
 

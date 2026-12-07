@@ -55,7 +55,7 @@ export default function ProjectForm({
           value={formik.values.companyId ?? ""}
           onChange={formik.handleChange}
           onBlur={formik.handleBlur}
-          className="border rounded p-2"
+          className="w-full rounded-md border border-gray-300 bg-white p-2 text-zinc-900 appearance-auto cursor-pointer"
         >
           <option value="">Selecciona una compañía</option>
           {companies.map((company) => (

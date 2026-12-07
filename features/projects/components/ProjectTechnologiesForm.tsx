@@ -58,7 +58,7 @@ export default function ProjectTechnologiesForm({
 
     return (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-4">
-            <label className="font-semibold">Selecciona Tecnologías</label>
+            <label className="font-semibold text-gray-700">Selecciona Tecnologías</label>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2 max-h-64 overflow-y-auto border rounded p-2">
                 {technologies.map((tech) => (
                     <label key={tech.id} className="flex items-center gap-2 p-1 hover:bg-gray-100 rounded">
@@ -68,7 +68,7 @@ export default function ProjectTechnologiesForm({
                             checked={selectedTechIds.includes(tech.id)}
                             onChange={() => handleToggle(tech.id)}
                         />
-                        <span>{tech.name}</span>
+                        <span className="text-gray-700">{tech.name}</span>
                     </label>
                 ))}
             </div>

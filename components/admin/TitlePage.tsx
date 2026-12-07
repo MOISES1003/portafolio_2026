@@ -5,8 +5,8 @@ interface ITitlePageProps {
 
 export default function TitlePage({ title }: ITitlePageProps) {
     return (
-        <div className="h-10 shadow-2xl w-full flex items-center justify-start border-b-2 border-white">
-            <h1 className="text-gray-300">{title}</h1>
+        <div className="w-full flex items-center justify-start border-b border-zinc-200 pb-3 px-2 pt-2">
+            <h1 className="text-xl font-bold text-zinc-800">{title}</h1>
         </div>
     )
 }

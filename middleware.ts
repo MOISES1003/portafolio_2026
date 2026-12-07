@@ -1,38 +1,21 @@
-import { createServerClient } from "@supabase/ssr";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { SESSION_COOKIE_NAME } from "@/lib/auth/session";
 
 export async function middleware(request: NextRequest) {
-  const response = NextResponse.next();
-  console.log("COOKIES:", request.cookies.getAll());
+    const { pathname } = request.nextUrl;
+    const token = request.cookies.get(SESSION_COOKIE_NAME)?.value;
 
-  const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        get(name) {
-          return request.cookies.get(name)?.value;
-        },
-        set(name, value, options) {
-          response.cookies.set(name, value, options);
-        },
-        remove(name, options) {
-          response.cookies.set(name, "", { ...options, maxAge: 0 });
-        },
-      },
+    if (pathname.startsWith("/admin")) {
+        if (!token) {
+            return NextResponse.redirect(new URL("/login", request.url));
+        }
+        return NextResponse.next();
     }
-  );
 
-  const { data: { user } } = await supabase.auth.getUser();
-
-  if (!user) {
-    return NextResponse.redirect(new URL("/login", request.url));
-  }
-
-  return response;
+    return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/admin", "/admin/:path*"],
+    matcher: ["/admin", "/admin/:path*", "/login"],
 };
